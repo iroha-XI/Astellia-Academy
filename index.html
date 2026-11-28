@@ -6,7 +6,7 @@
   <title>아스텔리아 아카데미</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
 :root {
   --sky: #132a4f;
@@ -20,13 +20,13 @@
   --gold-deep: #9c7624;
   --line: rgba(201, 161, 74, 0.55);
 
-  --font-title: "Cinzel", "Nanum Myeongjo", serif;
-  --font-serif: "Nanum Myeongjo", serif;
-  --font-body: "Noto Sans KR", sans-serif;
+  --font-title: "Cinzel", "Noto Serif KR", serif;
+  --font-serif: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif;
+  --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   background:
     radial-gradient(ellipse at 20% 0%, rgba(90,130,200,.25) 0%, transparent 45%),
@@ -195,9 +195,9 @@ body.entered .cover-img { animation: walkin 4.5s cubic-bezier(.2,.6,.2,1) forwar
 }
 .cover-title {
   font-family: var(--font-title); font-weight: 600;
-  font-size: clamp(38px, 8vw, 88px); letter-spacing: .16em;
+  font-size: clamp(30px, 7vw, 84px); font-size: min(84px, 13cqi); white-space: nowrap; letter-spacing: .16em;
 }
-.cover-content { opacity: 0; transform: translateY(16px); transition: opacity 1.2s ease 1.3s, transform 1.2s ease 1.3s; max-width: 640px; }
+.cover-content { container-type: inline-size; width: min(640px, calc(100% - 48px)); opacity: 0; transform: translateY(16px); transition: opacity 1.2s ease 1.3s, transform 1.2s ease 1.3s; max-width: 640px; }
 body.entered .cover-content { opacity: 1; transform: none; }
 .cover-poem { margin-top: 14px; font-family: var(--font-serif); color: var(--ink); font-size: clamp(14px, 2.1vw, 17px); line-height: 1.9; }
 .cover-poem p {
@@ -296,7 +296,14 @@ section { padding: 90px 0; }
 .familiar.link { cursor: pointer; }
 .familiar.link:hover strong, .familiar.link:hover .go { color: var(--gold-light); }
 .familiar.link:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-.familiar .go { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; transition: color .2s; }
+.familiar { flex-wrap: wrap; }
+.familiar .go {
+  flex: 1 0 100%; margin-top: 10px; padding: 7px 0; text-align: center;
+  font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.familiar.link:hover .go { border-color: var(--gold); background: rgba(201,161,74,.08); }
+.fam-info { min-width: 0; flex: 1; }
 .fam-info { display: block; }
 .card.flash { animation: flash 1.8s ease; }
 @keyframes flash { 0%, 100% { box-shadow: inset 0 0 0 4px rgba(255,255,255,.06); } 20%, 60% { box-shadow: 0 0 0 3px var(--gold-light), 0 0 36px rgba(236,210,143,.6); } }
@@ -308,6 +315,12 @@ section { padding: 90px 0; }
 .fam-info strong { display: block; }
 .fam-info small { display: block; font-size: 11.5px; color: var(--gold-light); letter-spacing: .08em; line-height: 1.3; }
 .fam-info strong { font-family: var(--font-serif); font-size: 16px; }
+
+.fam-power {
+  display: inline-flex; align-items: center; gap: 8px; margin: -4px 0 10px; padding: 4px 12px 4px 4px;
+  border: 1px solid var(--gold); border-radius: 999px; font-family: var(--font-serif); font-weight: 700; font-size: 14px; color: var(--gold-light);
+}
+.fam-power span { white-space: nowrap; padding: 2px 8px; border-radius: 999px; background: var(--gold); color: #1a1406; font-family: var(--font-body); font-weight: 500; font-size: 11px; }
 
 /* 미공개 카드 */
 .lock-img {
@@ -330,7 +343,7 @@ section { padding: 90px 0; }
   position: relative; z-index: 1;
   font-family: var(--font-title); font-weight: 600; font-size: clamp(34px, 5vw, 52px);
   background: linear-gradient(180deg, var(--gold-light), var(--gold) 50%, var(--gold-deep));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
   margin-bottom: 78%;
 }
 .mage.locked .mage-name { color: var(--muted); letter-spacing: .2em; }
@@ -367,7 +380,7 @@ section { padding: 90px 0; }
 .hl {
   font-weight: 700;
   background: linear-gradient(180deg, var(--gold-light), var(--gold) 50%, var(--gold-deep));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
 }
 .lore-sub {
   font-family: var(--font-serif); font-size: 19px; margin: 64px 0 26px; color: var(--ink);
@@ -388,7 +401,7 @@ section { padding: 90px 0; }
 .golden {
   display: inline-block; font-size: 1.6em; font-weight: 700; margin: 0 .15em; letter-spacing: .06em;
   background: linear-gradient(180deg, var(--gold-light), var(--gold) 50%, var(--gold-deep));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
 }
 @media (max-width: 600px) { .reasons { grid-template-columns: minmax(0, 1fr); } .lore-close { margin-top: 48px; } }
 
@@ -404,7 +417,8 @@ section { padding: 90px 0; }
   font-family: var(--font-serif); font-size: 18px; margin: 46px 0 22px;
   display: flex; align-items: center; gap: 14px; justify-content: center;
 }
-.panel-sub::before, .panel-sub::after { content: ""; flex: 0 1 80px; height: 1px; background: var(--gold); opacity: .6; }
+.panel-sub { white-space: nowrap; }
+.panel-sub::before, .panel-sub::after { content: ""; flex: 0 1 80px; min-width: 16px; height: 1px; background: var(--gold); opacity: .6; }
 .steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; counter-reset: none; position: relative; }
 .step { position: relative; padding: 0 6px; }
 .step:not(:last-child)::after {
@@ -452,7 +466,7 @@ section { padding: 90px 0; }
 .tab.pic:hover { transform: translateY(-6px); background: var(--sky-deep); }
 .pic-img { display: block; aspect-ratio: 832 / 1216; background-size: cover; background-position: center top; transition: transform .6s ease; }
 .tab.pic:hover .pic-img { transform: scale(1.04); }
-.pic-img.center { background-position: center 30%; }
+.pic-img.center { background-position: center top; }
 .pic-label {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 10px 14px;
   background: linear-gradient(to top, rgba(6,14,30,.92), rgba(6,14,30,0));
@@ -490,7 +504,7 @@ section { padding: 90px 0; }
 
 /* 푸터 */
 .footer { text-align: center; padding: 70px 20px 100px; border-top: 1px solid var(--line); margin-top: 40px; position: relative; z-index: 1; }
-.footer-title { font-family: var(--font-title); font-size: 22px; letter-spacing: .2em; color: var(--gold-deep); }
+.footer-title { font-family: var(--font-title); font-size: 22px; letter-spacing: .2em; padding-left: .2em; color: var(--gold-deep); }
 .footer-tagline { margin-top: 6px; color: var(--muted); font-size: 13px; letter-spacing: .2em; }
 
 .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s ease; }
@@ -516,7 +530,7 @@ section { padding: 90px 0; }
 /* 금빛 글자 */
 .cover-title, .cover-poem p:last-child, .sec-sub, .footer-title, .mage-role, .card-role, .text-item h3 {
   background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-deep) 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
 }
 
 /* ── 아르젠티움 : 별도 아카데미 (은색·밤하늘) ── */
@@ -550,6 +564,79 @@ section { padding: 90px 0; }
 .nav a.alt.active, .nav a.alt:hover { color: #ffffff; }
 .nav a.alt::before { content: "· "; }
 
+/* 모바일 글자 정리 */
+.cover-title { padding: 0 0 .06em .16em; } /* 글자 간격만큼 왼쪽을 채워 가운데 정렬 */
+@media (max-width: 600px) {
+  .cover-title { letter-spacing: .08em; padding-left: .08em; }
+  .cover-poem { font-size: 14.5px; line-height: 1.8; }
+  .cover-poem p { margin-bottom: 4px; }
+  .nav { gap: 6px 14px; }
+  .nav a { font-size: 13px; letter-spacing: 0; }
+  .scroll-hint, .intro-text, .footer-tagline { letter-spacing: .04em; }
+  .sec-sub { letter-spacing: .3em; }
+  .sec-title { font-size: 25px; }
+  .lore-text p { font-size: 15px; }
+  .lore-text p.lore-key { font-size: 18px; }
+  .card-body { padding: 16px; }
+  .card-name, .mage-name { font-size: 17px; }
+  .card-text, .mage-text, .step p, .trait p { font-size: 13.5px; }
+  .pic-label small { font-size: 10.5px; }
+  .familiar { gap: 8px; }
+  .fam-img { width: 40px; height: 40px; }
+  .fam-info strong { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fam-info small { font-size: 10.5px; }
+  .fam-power { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 6px 10px; border-radius: 10px; font-size: 13px; line-height: 1.4; }
+  .fam-power span { font-size: 10px; padding: 2px 6px; }
+  .alt-badge { font-size: 12px; letter-spacing: .02em; }
+  .panel-sub, .lore-sub { font-size: 16px; }
+  .panel { padding-left: 16px; padding-right: 16px; }
+}
+
+/* COMING SOON */
+.coming-soon {
+  text-align: center; padding: 56px 20px; margin-top: 10px;
+  border: 1px solid var(--line); background: rgba(255,255,255,.03);
+}
+.coming-soon span { display: block; color: var(--gold); font-size: 18px; margin-bottom: 14px; }
+.coming-soon strong {
+  display: block; font-family: var(--font-title); font-weight: 600;
+  font-size: clamp(26px, 6vw, 44px); letter-spacing: .3em; padding-left: .3em; color: #e8edf4;
+}
+.coming-soon em { display: block; margin-top: 10px; font-style: normal; font-size: 14px; color: var(--muted); letter-spacing: .1em; }
+@media (max-width: 600px) { .coming-soon strong { letter-spacing: .16em; padding-left: .16em; } }
+
+/* 플롯 */
+.plots { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.plot {
+  position: relative; flex: 0 1 calc((100% - 60px) / 4); min-width: 0;
+  display: flex; flex-direction: column; color: inherit; text-decoration: none;
+  background: var(--card); border: 2px solid var(--gold); box-shadow: 0 10px 26px rgba(0,6,20,.3);
+  transition: transform .3s, box-shadow .3s;
+}
+a.plot:hover { transform: translateY(-6px); box-shadow: 0 16px 34px rgba(201,161,74,.25); }
+.plot-img { position: relative; display: block; aspect-ratio: 316 / 322; background-size: cover; background-position: center top; }
+.plot-label {
+  position: absolute; right: 8px; top: 8px; padding: 3px 10px; border-radius: 999px; font-style: normal;
+  font-size: 11.5px; font-weight: 500; color: #1a1406; background: var(--gold-light);
+}
+.plot-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 16px; flex: 1; }
+.plot-body strong { font-family: var(--font-serif); font-size: 15.5px; line-height: 1.45; white-space: pre-line; }
+.plot-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.plot-tags i { font-style: normal; white-space: nowrap; }
+.plot-tags { font-size: 12px; color: var(--gold-light); opacity: .8; line-height: 1.6; }
+.plot-go { margin-top: auto; padding-top: 10px; font-size: 12px; color: var(--gold-light); }
+.plot { cursor: pointer; }
+.plot.soon { cursor: default; }
+@media (max-width: 900px) { .plot { flex-basis: calc((100% - 40px) / 3); } }
+@media (max-width: 600px) {
+  .plots { gap: 12px; }
+  .plot { flex-basis: calc((100% - 12px) / 2); }
+  .plot-body { padding: 10px 10px 12px; }
+  .plot-body strong { font-size: 14px; }
+  .plot-desc { font-size: 12px; }
+  .plot-tags { font-size: 11px; }
+}
+
 </style>
 </head>
 <body>
@@ -562,7 +649,7 @@ section { padding: 90px 0; }
     <div class="door door-r"><span class="seal"></span></div>
     <div class="intro-inner">
       <div class="intro-mark">✦</div>
-      <p class="intro-text">화면을 터치하면 노래가 시작됩니다</p>
+      <p class="intro-text">화면을 눌러 아카데미에 입장하세요.</p>
       <p class="intro-sub">TOUCH TO ENTER</p>
     </div>
   </div>
@@ -666,15 +753,15 @@ window.SITE = {
       ratio: "1 / 1",
       intro: "아스텔리아 아카데미를 세운 초대 마법사들입니다.",
       items: [
-        { name: "프리트", role: "초대 붉은 불꽃 마법사", image: "assets/founder1.jpg", body: "설명을 적어 주세요." },
-        { name: "벨리나", role: "초대 물 마법사", image: "assets/founder2.jpg", body: "설명을 적어 주세요." },
-        { name: "다크", role: "초대 어둠 마법사", image: "assets/founder3.jpg", body: "설명을 적어 주세요." },
-        { name: "라이코", role: "초대 번개 마법사", image: "assets/founder4.jpg", body: "설명을 적어 주세요." },
-        { name: "진운", role: "초대 바람 마법사", image: "assets/founder5.jpg", body: "설명을 적어 주세요." },
-        { name: "헤르시스", role: "초대 치유 마법사", image: "assets/founder6.jpg", body: "설명을 적어 주세요." },
-        { name: "프로스티나", role: "초대 얼음 마법사", image: "assets/founder7.jpg", body: "설명을 적어 주세요." },
-        { name: "베로니카", role: "초대 지배 마법사", image: "assets/founder8.jpg", body: "설명을 적어 주세요." },
-        { name: "솔라", role: "초대 빛 마법사", image: "assets/founder9.jpg", body: "설명을 적어 주세요." }
+        { name: "프리트", role: "초대 붉은 불꽃 마법사", image: "assets/founder1.jpg", body: "" },
+        { name: "벨리나", role: "초대 물 마법사", image: "assets/founder2.jpg", body: "" },
+        { name: "다크", role: "초대 어둠 마법사", image: "assets/founder3.jpg", body: "" },
+        { name: "라이코", role: "초대 번개 마법사", image: "assets/founder4.jpg", body: "" },
+        { name: "진운", role: "초대 바람 마법사", image: "assets/founder5.jpg", body: "" },
+        { name: "헤르시스", role: "초대 치유 마법사", image: "assets/founder6.jpg", body: "" },
+        { name: "프로스티나", role: "초대 얼음 마법사", image: "assets/founder7.jpg", body: "" },
+        { name: "베로니카", role: "초대 지배 마법사", image: "assets/founder8.jpg", body: "" },
+        { name: "솔라", role: "초대 빛 마법사", image: "assets/founder9.jpg", body: "" }
       ]
     },
     {
@@ -707,7 +794,7 @@ window.SITE = {
       ratio: "3 / 4",
       intro: "아스텔리아 아카데미를 이끄는 교장과 교수진입니다.",
       items: [
-        { name: "바네사", role: "직책을 적어 주세요", image: "assets/faculty2.jpg", body: "설명을 적어 주세요." },
+        { name: "바네사", role: "현 아스텔리아 아카데미 교장 · 지배 마법", image: "assets/faculty2.jpg", body: "" },
         { locked: true },
         // locked: true 이면 미공개 카드로 표시됩니다. 공개할 때 지우고 내용을 채우세요.
         { locked: true },
@@ -723,32 +810,53 @@ window.SITE = {
       type: "tabs",
       hint: "누르면 학년 상세 캐릭터가 나옵니다",
       tabs: [
-        { label: "1학년", image: "assets/grade1.jpg", intro: "1학년 소개를 적어 주세요.", items: [
-          { name: "헤이즈", role: "1학년 · 마력 없음", image: "assets/y1-1.jpg", body: "설명을 적어 주세요.",
-            familiar: { name: "은랑", image: "assets/y1-fam1.jpg" } },
-          { name: "크리스", role: "1학년 · 불 마법사", image: "assets/y1-2.jpg", body: "설명을 적어 주세요.",
-            familiar: { name: "피닉스", image: "assets/y1-fam2.jpg" } },
-          { name: "바쿠야", role: "1학년 · 바람 마법사", image: "assets/y1-3.jpg", body: "설명을 적어 주세요.",
-            familiar: { name: "미호", image: "assets/y1-fam3.jpg" } },
-          { name: "로즈", role: "1학년 · 치유 마법사", image: "assets/y1-4.jpg", body: "설명을 적어 주세요.",
-            familiar: { name: "애쉬", image: "assets/y1-fam4.jpg" } },
-          { name: "엘리시아", role: "1학년 · 빛 마법사", image: "assets/y1-5.jpg", body: "설명을 적어 주세요.",
-            familiar: { name: "라그나", image: "assets/y1-fam5.jpg" } }
+        { label: "1학년", image: "assets/grade1.jpg", intro: "", items: [
+          { name: "헤이즈", role: "1학년 · 마력 없음", image: "assets/y1-1.jpg", body: "",
+            familiar: { name: "은랑", image: "assets/y1-fam1.jpg", role: "1학년 사역마 · 은빛 늑대", power: "황금 마법" } },
+          { name: "크리스", role: "1학년 · 화염 마법", image: "assets/y1-2.jpg", body: "",
+            familiar: { name: "피닉스", image: "assets/y1-fam2.jpg", role: "1학년 사역마 · 불사조", power: "불과 활공" } },
+          { name: "바쿠야", role: "1학년 · 바람 마법사", image: "assets/y1-3.jpg", body: "",
+            familiar: { name: "미호", image: "assets/y1-fam3.jpg", role: "1학년 사역마 · 구미호", power: "매혹" } },
+          { name: "로즈", role: "1학년 · 치유 마법사", image: "assets/y1-4.jpg", body: "",
+            familiar: { name: "애쉬", image: "assets/y1-fam4.jpg", role: "1학년 사역마 · 뱀파이어", power: "혈마법" } },
+          { name: "엘리시아", role: "1학년 · 빛 마법사", image: "assets/y1-5.jpg", body: "",
+            familiar: { name: "라그나", image: "assets/y1-fam5.jpg", role: "1학년 사역마 · 드래곤", power: "브레스" } }
         ] },
-        { label: "2학년", image: "assets/grade2.jpg", intro: "2학년 소개를 적어 주세요.", items: [
-          { name: "학생 이름", role: "2학년", image: "", body: "설명을 적어 주세요." },
-          { name: "학생 이름", role: "2학년", image: "", body: "설명을 적어 주세요." },
-          { name: "학생 이름", role: "2학년", image: "", body: "설명을 적어 주세요." }
+        { label: "2학년", image: "assets/grade2.jpg", intro: "", items: [
+          { name: "세리아", role: "2학년 · 빛 마법", image: "assets/y2-1.jpg", body: "",
+            familiar: { name: "백룡", image: "assets/y2-fam1.jpg", role: "2학년 사역마 · 수호신 용족", power: "광위" } },
+          { name: "카이", role: "2학년 · 번개 마법", image: "assets/y2-2.jpg", body: "",
+            familiar: { name: "제르피아", image: "assets/y2-fam2.jpg", role: "2학년 사역마 · 수호신 용족", power: "천둥" } },
+          { name: "유스티나", role: "2학년 · 신체강화 마법", image: "assets/y2-3.jpg", body: "",
+            familiar: { name: "에르아", image: "assets/y2-fam3.jpg", role: "2학년 사역마 · 수호신 용족", power: "파괴" } },
+          { name: "헤르", role: "2학년 · 얼음 마법", image: "assets/y2-4.jpg", body: "",
+            familiar: { name: "글라이시아", image: "assets/y2-fam4.jpg", role: "2학년 사역마 · 수호신 용족", power: "절대영도" } },
+          { name: "세바스찬", role: "2학년 · 화염 마법", image: "assets/y2-5.jpg", body: "",
+            familiar: { name: "이그나", image: "assets/y2-fam5.jpg", role: "2학년 사역마 · 수호신 용족", power: "슈퍼노바" } }
         ] },
-        { label: "3학년", image: "assets/grade3.jpg", intro: "3학년 소개를 적어 주세요.", items: [
-          { name: "학생 이름", role: "3학년", image: "", body: "설명을 적어 주세요." },
-          { name: "학생 이름", role: "3학년", image: "", body: "설명을 적어 주세요." },
-          { name: "학생 이름", role: "3학년", image: "", body: "설명을 적어 주세요." }
+        { label: "3학년", image: "assets/grade3.jpg", intro: "", items: [
+          { name: "레이스", role: "3학년 · 마탄", image: "assets/y3-1.jpg", body: "",
+            familiar: { name: "흑호", image: "assets/y3-fam1.jpg", role: "3학년 사역마 · 흑호랑이", power: "검붉은 마법" } },
+          { name: "코렐라인", role: "3학년 · 마인드컨트롤", image: "assets/y3-2.jpg", body: "",
+            familiar: { name: "발렌시아", image: "assets/y3-fam2.jpg", role: "3학년 사역마 · 정령신", power: "자연의 힘" } },
+          { name: "시안", role: "3학년 · 암흑 마법", image: "assets/y3-3.jpg", body: "",
+            familiar: { name: "이그나이트", image: "assets/y3-fam3.jpg", role: "3학년 사역마 · 흑기사", power: "마검사" } },
+          { name: "엔비", role: "3학년 · 금빛 번개", image: "assets/y3-4.jpg", body: "",
+            familiar: { name: "청운", image: "assets/y3-fam4.jpg", role: "3학년 사역마 · 청룡", power: "시초의 푸른 번개" } },
+          { name: "블레이즈", role: "3학년 · 화염 마법", image: "assets/y3-5.jpg", body: "",
+            familiar: { name: "미카엘", image: "assets/y3-fam5.jpg", role: "3학년 사역마 · 천사", power: "빛 마법" } }
         ] },
-        { label: "4학년", image: "assets/grade4.jpg", intro: "4학년 소개를 적어 주세요.", items: [
-          { name: "학생 이름", role: "4학년", image: "", body: "설명을 적어 주세요." },
-          { name: "학생 이름", role: "4학년", image: "", body: "설명을 적어 주세요." },
-          { name: "학생 이름", role: "4학년", image: "", body: "설명을 적어 주세요." }
+        { label: "4학년", image: "assets/grade4.jpg", intro: "", items: [
+          { name: "에르시아", role: "4학년 · 푸른 번개", image: "assets/y4-1.jpg", body: "",
+            familiar: { name: "뇌수", image: "assets/y4-fam1.jpg", role: "4학년 사역마 · 순록", power: "기상 전이" } },
+          { name: "벨나", role: "4학년 · 붉은 마력 가위", image: "assets/y4-2.jpg", body: "",
+            familiar: { name: "엘루아", image: "assets/y4-fam2.jpg", role: "4학년 사역마 · 고래", power: "세계의 바다" } },
+          { name: "리카온", role: "4학년 · 붉은 마력 카타나", image: "assets/y4-3.jpg", body: "",
+            familiar: { name: "베르시스", image: "assets/y4-fam3.jpg", role: "4학년 사역마 · 흑오", power: "붉은 철쇄" } },
+          { name: "하트", role: "4학년 · 금빛 단검", image: "assets/y4-4.jpg", body: "",
+            familiar: { name: "렌시", image: "assets/y4-fam4.jpg", role: "4학년 사역마 · 금랑", power: "금빛 파동" } },
+          { name: "오닉스", role: "4학년 · 흑마법 건틀릿", image: "assets/y4-5.jpg", body: "",
+            familiar: { name: "헤리온", image: "assets/y4-fam5.jpg", role: "4학년 사역마 · 다크엘프", power: "중력 조종" } }
         ] }
       ]
     },
@@ -773,11 +881,25 @@ window.SITE = {
       subtitle: "ARGENTIUM ACADEMY",
       nav: "아르젠티움",
       type: "text",
-      intro: "아르젠티움 아카데미를 한 줄로 소개해 주세요.",
+      intro: "",
+      comingSoon: true,
+      items: []
+    },
+    {
+      id: "plots",
+      title: "플롯",
+      subtitle: "PLOT",
+      nav: "플롯",
+      type: "plots",
+      // url 에 플롯 링크를 넣으면 카드를 눌렀을 때 그 주소로 이동합니다
       items: [
-        { heading: "아카데미 소개", body: "설명을 적어 주세요." },
-        { heading: "교장", body: "설명을 적어 주세요." },
-        { heading: "아스텔리아와의 관계", body: "설명을 적어 주세요." }
+        { label: "1학년", title: "마법사와 사역마,\n검 한자루", desc: "마력이 없는 그녀의 사역마가 된 당신.", image: "assets/plot1.jpg", url: "https://zeta-ai.io/ko/plots/6703c52d-7ecd-440a-96ef-c2af0da28116/profile" },
+        { label: "2학년", title: "마법사와 사역마,\n어센던스", desc: "세상을 지키는 마법사의 사역마인 당신.", image: "assets/plot2.jpg", url: "https://zeta-ai.io/ko/plots/caa4f5a0-c610-4a5c-b019-8fe8928fbbee/profile" },
+        { label: "3학년", title: "마법사와 사역마,\n이클립스", desc: "악을 처단하는 마법사의 사역마인 당신.", image: "assets/plot3.jpg", url: "https://zeta-ai.io/ko/plots/ebf7293b-08e9-4416-af6d-28e157e4607b/profile" },
+        { label: "4학년", title: "마법사와 사역마,\n네메시스", desc: "구원과 희생, 선과 악. 그 경계를 수호하는 마법사의 사역마인 당신.", image: "assets/plot4.jpg", url: "https://zeta-ai.io/ko/plots/9605efa1-0217-4c68-bf6a-411229dc7489/profile" },
+        { label: "초대 마법사", title: "마법사와 사역마,\n제네시스", desc: "초대 마법사들, 그리고 아스텔리아 아카데미의 창립.", image: "assets/plot5.jpg", url: "https://zeta-ai.io/ko/plots/b8249568-5330-498a-8686-0b2a2908492f/profile" },
+        { label: "아르젠티움", title: "아르젠티움 아카데미", desc: "당신을 환영합니다. 아르젠티움 아카데미에", image: "assets/plot6.jpg", url: "https://zeta-ai.io/ko/plots/12469c73-43b2-437e-957e-16d2d09c23ef/profile" },
+        { label: "외전", title: "마법사와 사역마,\n그리고 바닷…", desc: "아스텔리아 아카데미의 바닷가 여행!", image: "assets/plot7.jpg", url: "https://zeta-ai.io/ko/plots/8e2e1bf9-4a43-4abf-aef8-d4cf9f8f140e/profile" }
       ]
     }
   ]
@@ -821,9 +943,9 @@ window.SITE = {
         <article class="card"${prefix ? ` id="${prefix}-${j}"` : ""}>
           <div class="card-img" data-src="${esc(it.image)}"></div>
           <div class="card-body">
-            <div class="card-role">${esc(it.role)}</div>
+            ${it.role ? `<div class="card-role">${esc(it.role)}</div>` : ""}
             <h3 class="card-name">${esc(it.name)}</h3>
-            <p class="card-text">${esc(it.body)}</p>
+            ${it.body ? `<p class="card-text">${esc(it.body)}</p>` : ""}
             ${it.familiar ? `<button type="button" class="familiar${famSec ? " link" : ""}"${famSec ? ` data-goto="${famSec}" data-card="${prefix.replace("stu", "fam")}-${j}"` : ""}>
               <span class="fam-img" data-src="${esc(it.familiar.image)}"></span>
               <span class="fam-info"><small>${esc(it.familiar.label || "계약 사역마")}</small><strong>${esc(it.familiar.name)}</strong></span>
@@ -839,7 +961,8 @@ window.SITE = {
           <div class="card-body">
             <div class="card-role">${esc(it.familiar.role || `${label || ""} 사역마`.trim())}</div>
             <h3 class="card-name">${esc(it.familiar.name)}</h3>
-            <p class="card-text">${esc(it.familiar.body || "설명을 적어 주세요.")}</p>
+            ${it.familiar.power ? `<div class="fam-power"><span>고유 능력</span>${esc(it.familiar.power)}</div>` : ""}
+            ${it.familiar.body ? `<p class="card-text">${esc(it.familiar.body)}</p>` : ""}
             <button type="button" class="familiar link" data-goto="${stuSec}" data-card="stu-${t}-${j}">
               <span class="fam-img" data-src="${esc(it.image)}"></span>
               <span class="fam-info"><small>계약자</small><strong>${esc(it.name)}</strong></span>
@@ -880,8 +1003,8 @@ window.SITE = {
           <div class="mage-img" data-src="${esc(it.image)}"></div>
           <div class="mage-body">
             <div class="mage-name">${esc(it.name)}</div>
-            <div class="mage-role">${esc(it.role)}</div>
-            <p class="mage-text">${esc(it.body)}</p>
+            ${it.role ? `<div class="mage-role">${esc(it.role)}</div>` : ""}
+            ${it.body ? `<p class="mage-text">${esc(it.body)}</p>` : ""}
           </div>
         </article>`).join("") + `</div>`;
     } else if (sec.type === "cards") {
@@ -922,13 +1045,23 @@ window.SITE = {
           ${!isFam && t.intro ? `<p class="sec-intro">${esc(t.intro)}</p>` : ""}${isFam
             ? ((t.items || []).some((it) => it.familiar) ? famCardsHTML(t.items || [], j, sec.source, t.label) : `<p class="sec-intro">아직 공개된 사역마가 없습니다.</p>`)
             : cardsHTML(t.items || [], `stu-${j}`, famSec)}</div>`).join("");
+    } else if (sec.type === "plots") {
+      const safeUrl = (u) => /^https?:\/\//i.test(u || "") ? u : "";
+      html += `<div class="plots">` + items.map((it) => {
+        const u = safeUrl(it.url);
+        const inner = `<span class="plot-img" data-src="${esc(it.image)}"><em class="plot-label">${esc(it.label)}</em></span>
+          <span class="plot-body"><strong>${esc(it.title)}</strong><span class="plot-desc">${esc(it.desc)}</span>
+</span>`;
+        return u ? `<a class="plot" href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="plot soon">${inner}</div>`;
+      }).join("") + `</div>`;
     } else if (sec.type === "timeline") {
       html += `<div class="timeline">` + items.map((it) => `
         <div class="tl-item"><h3>${esc(it.heading)}</h3><p>${esc(it.body)}</p></div>`).join("") + `</div>`;
     } else {
       html += items.map((it) => `
-        <div class="text-item"><h3>${esc(it.heading)}</h3><p>${esc(it.body)}</p></div>`).join("");
+        <div class="text-item"><h3>${esc(it.heading)}</h3>${it.body ? `<p>${esc(it.body)}</p>` : ""}</div>`).join("");
     }
+    if (sec.comingSoon) html += `<div class="coming-soon"><span>✦</span><strong>COMING SOON</strong><em>추후 공개됩니다</em></div>`;
     if (sec.theme === "argentium") {
       el.classList.add("alt-academy");
       html = `<div class="alt-badge">${esc(sec.badge || "")}</div>` + html;
@@ -953,7 +1086,7 @@ window.SITE = {
       const panel = el.querySelector(`.tab-panel[data-p="${b.dataset.t}"]`);
       if (panel && b.classList.contains("pic")) setTimeout(() => panel.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
     }));
-    el.querySelectorAll(".card-img, .mage-img:not(.lock-img), .pic-img, .fam-img").forEach((c) => setBg(c, c.dataset.src));
+    el.querySelectorAll(".card-img, .mage-img:not(.lock-img), .pic-img, .fam-img, .plot-img").forEach((c) => setBg(c, c.dataset.src));
 
     const a = document.createElement("a");
     a.href = "#" + id;
@@ -1030,7 +1163,7 @@ window.SITE = {
   });
 
   // 테두리를 따라 도는 빛
-  document.querySelectorAll(".frame, .cover-content, .banner, .mage, .card, .text-item, .reason, .panel").forEach((el, k) => {
+  document.querySelectorAll(".frame, .cover-content, .banner, .mage, .card, .text-item, .reason, .panel, .plot").forEach((el, k) => {
     const o = document.createElement("span");
     o.className = "orbit";
     o.style.animationDelay = (-(k * 1.3) % 8).toFixed(2) + "s";
